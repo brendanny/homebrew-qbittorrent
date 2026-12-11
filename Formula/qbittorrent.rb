@@ -4,6 +4,7 @@ class Qbittorrent < Formula
   url "https://github.com/qbittorrent/qBittorrent/archive/refs/tags/release-5.3.1.tar.gz"
   sha256 "5b97c28f890a86788288cbcdf2b1f587e4804c8383f97e0f7aa8c5f2f4e2af68"
   license "GPL-3.0-or-later"
+  revision 1
 
   depends_on "cmake" => :build
   depends_on "llvm" => :build
