@@ -23,7 +23,11 @@ The bundle uses Homebrew's Qt plugins and libraries. Leave it in the Homebrew pr
 
 ## Release build hardening
 
-The formula compiles qBittorrent and its bundled C and C++ code with strong stack protection, zero-initialization of otherwise uninitialized automatic variables, and `_FORTIFY_SOURCE=3` (the macOS 27 SDK implements up to level 2). C++ code uses C++26 and libc++'s fast hardening mode for bounds and other precondition checks. The arm64 Mach-O executable is position-independent by default. These settings do not rebuild Homebrew dependencies such as Qt or libtorrent, and the release build does not include sanitizer runtimes.
+The formula uses Homebrew Clang to compile qBittorrent and its bundled code, but links the system C++ runtime. LLVM is a build-only dependency. Both C and C++ use strong stack protection and zero-initialization of otherwise uninitialized automatic variables. C++ uses C++26 and libc++'s fast hardening mode for bounds and other precondition checks.
+
+The build requests `_FORTIFY_SOURCE=3`. On the macOS 27.2 SDK, Darwin maps this to level 2: an optimized C `memcpy` with a known destination size and a runtime length emitted `__memcpy_chk` at levels 2 and 3, but not at level 0. The same C++ probe emitted an unchecked copy at all three levels because the SDK excludes C++ from its `<string.h>` fortify wrappers. libc++ hardening is separate; it does not add checks to raw `memcpy` calls.
+
+The arm64 Mach-O executable is position-independent by default. These settings do not rebuild Homebrew dependencies such as Qt or libtorrent, and the release build does not include sanitizer runtimes.
 
 ## Continuous integration
 

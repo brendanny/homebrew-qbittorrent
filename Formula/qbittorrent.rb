@@ -6,6 +6,7 @@ class Qbittorrent < Formula
   license "GPL-3.0-or-later"
 
   depends_on "cmake" => :build
+  depends_on "llvm" => :build
   depends_on "qttools" => :build
   depends_on "qttranslations" => :build
   depends_on arch: :arm64
@@ -19,6 +20,8 @@ class Qbittorrent < Formula
   uses_from_macos "zlib"
 
   def install
+    ENV.llvm_clang
+
     # The upstream bundle expects private Qt plugins; use Homebrew's shared ones instead.
     plugins = Utils.safe_popen_read(formula_opt_bin("qtbase")/"qmake", "-query", "QT_INSTALL_PLUGINS").strip
     inreplace "dist/mac/qt.conf", "Plugins = PlugIns", "Plugins = #{plugins}"
@@ -35,6 +38,6 @@ class Qbittorrent < Formula
 
   test do
     ENV["QT_QPA_PLATFORM"] = "offscreen"
-    assert_equal "qBittorrent v#{version}", shell_output("#{bin}/qbittorrent --version").strip
+    assert_equal "qBittorrent v#{version}", shell_output("#{bin}/qbittorrent --profile=profile --version").strip
   end
 end
