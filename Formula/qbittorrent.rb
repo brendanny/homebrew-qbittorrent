@@ -6,8 +6,8 @@ class Qbittorrent < Formula
   license "GPL-3.0-or-later"
 
   bottle do
-    root_url "https://github.com/brendanny/homebrew-qbittorrent/releases/download/qbittorrent-5.3.1_1"
-    sha256 arm64_golden_gate: "55e5ca676c71d08a97892edbea39dd2a489b1666a5b91f67d6ebac3a137ec0d8"
+    root_url "https://github.com/brendanny/homebrew-qbittorrent/releases/download/qbittorrent-5.3.2"
+    sha256 arm64_golden_gate: "002e76c63048c3b12f465a86af6d00088c70d6ca93d17c0f2a98d2c282df9da7"
   end
 
   depends_on "cmake" => :build
